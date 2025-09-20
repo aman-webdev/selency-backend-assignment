@@ -111,11 +111,26 @@ const findStudentToUpdate = async (paylaod) => {
     return rows;
 }
 
+const deleteStudentById = async (id) => {
+    const deleteProfileQuery = `DELETE FROM user_profiles WHERE user_id = $1`;
+    const deleteUserQuery = `DELETE FROM users WHERE id = $1 AND role_id = 3`;
+    const queryParams = [id];
+
+    const txQueries = [
+        { query: deleteProfileQuery, queryParams },
+        { query: deleteUserQuery, queryParams }
+    ];
+
+    const { rowCount } = await processDBRequest({ txQueries });
+    return rowCount;
+}
+
 module.exports = {
     getRoleId,
     findAllStudents,
     addOrUpdateStudent,
     findStudentDetail,
     findStudentToSetStatus,
-    findStudentToUpdate
+    findStudentToUpdate,
+    deleteStudentById
 };
